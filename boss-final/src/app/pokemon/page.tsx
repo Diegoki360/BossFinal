@@ -25,17 +25,24 @@ export default async function PokemonPage() {
                 Catálogo Pokémon
             </h1>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-5 gap-4">
                 {pokemon.map(p => (
                     <div
                         key={p.name}
-                        className="border rounded-lg p-4"
+                        className="bg-white border border-gray-200 rounded-xl p-4 text-center shadow-md hover:shadow-lg"
                     >
-                        <Link
-                            href={`/pokemon/${p.name}`}
-                            className="capitalize font-bold hover:text-red-600"
-                        >
-                            {p.name}
+                        <Link href={`/pokemon/${p.name}`}>
+
+                            <img
+                                src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.url.split("/")[6]}.png`}
+                                alt={p.name}
+                                className="w-32 h-32 mx-auto"
+                            />
+
+                            <h2 className="capitalize text-xl font-bold mb-4">
+                                {p.name}
+                            </h2>
+
                         </Link>
 
                         <BotonFavorito name={p.name} />

@@ -16,7 +16,7 @@ export default function FavoritosPage() {
 
         async function cargarFavoritos() {
             try {
-                const response = await fetch("/api/favoritos")
+                const response = await fetch("/api/favorites")
 
                 if (!response.ok) {
                     throw new Error("Error al cargar favoritos")

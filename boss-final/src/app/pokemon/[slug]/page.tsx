@@ -25,19 +25,27 @@ export default async function PokemonDetail(props: Props) {
 
     return (
         <main className="p-8">
-            <h1 className="text-4xl font-bold capitalize">
-                {pokemon.name}
-            </h1>
 
-            <img
-                src={pokemon.sprites.front_default}
-                alt={pokemon.name}
-                className="w-48"
-            />
+            <div className="bg-white rounded-xl shadow-md p-8 max-w-lg mx-auto text-center">
 
-            <p>Altura: {pokemon.height / 10} m</p>
-            <p>Peso: {pokemon.weight / 10} kg</p>
-            <p>Experiencia: {pokemon.base_experience}</p>
+                <h1 className="text-4xl font-bold capitalize text-primary">
+                    {pokemon.name}
+                </h1>
+
+                <img
+                    src={pokemon.sprites.front_default}
+                    alt={pokemon.name}
+                    className="w-56 h-56 mx-auto"
+                />
+
+                <div className="bg-gray-100 rounded-lg p-4 space-y-3">
+                    <p>Altura: {pokemon.height / 10} m</p>
+                    <p>Peso: {pokemon.weight / 10} kg</p>
+                    <p>Experiencia: {pokemon.base_experience}</p>
+                </div>
+
+            </div>
+
         </main>
     )
 }
