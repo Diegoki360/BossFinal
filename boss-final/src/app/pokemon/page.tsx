@@ -1,3 +1,6 @@
+import Link from "next/link"
+import BotonFavorito from "@/components/BotonFavorito"
+
 type Pokemon = {
     name: string
     url: string
@@ -26,9 +29,16 @@ export default async function PokemonPage() {
                 {pokemon.map(p => (
                     <div
                         key={p.name}
-                        className="border rounded-lg p-4 capitalize"
+                        className="border rounded-lg p-4"
                     >
-                        {p.name}
+                        <Link
+                            href={`/pokemon/${p.name}`}
+                            className="capitalize font-bold hover:text-red-600"
+                        >
+                            {p.name}
+                        </Link>
+
+                        <BotonFavorito name={p.name} />
                     </div>
                 ))}
             </div>
